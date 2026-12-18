@@ -1974,7 +1974,7 @@
 
     body.pc-edition { --list-space: 0px; }
     html:has(body.pc-edition.has-searched .list-controls:not([hidden])) {
-      --list-height: 26px;
+      --list-height: 20px;
       scroll-padding-bottom: calc(8px + var(--list-height));
     }
     body.pc-edition.has-searched { --list-space: var(--list-height, 0px); }
@@ -1999,8 +1999,10 @@
       }
     }
     body.pc-edition .list-controls .ghost-button {
+      position: relative;
       min-width: 0;
       min-height: 100%;
+      padding-block: 0;
       line-height: 1.2;
       border-radius: 5px;
       padding-inline: clamp(5px, 2vw, 18px);
@@ -2009,6 +2011,11 @@
       background: transparent;
       color: var(--pink-900);
       transition: background-color .16s ease;
+    }
+    body.pc-edition .list-controls .ghost-button::before {
+      content: "";
+      position: absolute;
+      inset: -5px 0 0;
     }
     body.pc-edition .list-controls .ghost-button:is(:hover, :focus-visible) { background: rgba(255,255,255,.76); }
     @media (max-width: 440px) {
