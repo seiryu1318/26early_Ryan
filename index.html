@@ -1974,7 +1974,7 @@
 
     body.pc-edition { --list-space: 0px; }
     html:has(body.pc-edition.has-searched .list-controls:not([hidden])) {
-      --list-height: 20px;
+      --list-height: 16px;
       scroll-padding-bottom: calc(8px + var(--list-height));
     }
     body.pc-edition.has-searched { --list-space: var(--list-height, 0px); }
@@ -2006,16 +2006,17 @@
       line-height: 1.2;
       border-radius: 5px;
       padding-inline: clamp(5px, 2vw, 18px);
-      font-size: clamp(12px, 3vw, 14px);
+      font-size: 12px;
       white-space: nowrap;
       background: transparent;
       color: var(--pink-900);
       transition: background-color .16s ease;
     }
+    body.pc-edition .list-controls .button-icon { width: 12px; height: 12px; }
     body.pc-edition .list-controls .ghost-button::before {
       content: "";
       position: absolute;
-      inset: -5px 0 0;
+      inset: -9px 0 0;
     }
     body.pc-edition .list-controls .ghost-button:is(:hover, :focus-visible) { background: rgba(255,255,255,.76); }
     @media (max-width: 440px) {
