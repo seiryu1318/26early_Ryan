@@ -1974,22 +1974,22 @@
 
     body.pc-edition { --list-space: 0px; }
     html:has(body.pc-edition.has-searched .list-controls:not([hidden])) {
-      --list-height: 26px;
+      --list-height: 48px;
       scroll-padding-bottom: calc(8px + var(--list-height));
     }
     body.pc-edition.has-searched { --list-space: var(--list-height, 0px); }
-    body.pc-edition.has-searched main { padding-bottom: calc(8px + var(--list-space)); }
+    body.pc-edition.has-searched main { padding-bottom: 8px; }
     body.pc-edition:not(.has-searched) .list-controls { display: none; }
     body.pc-edition .list-controls {
-      position: fixed;
-      inset: auto 0 0;
-      z-index: 900;
+      position: sticky;
+      bottom: 0;
+      z-index: 65;
       height: var(--list-space);
       align-items: center;
       gap: clamp(3px, 1vw, 9px);
       padding: 0 6px;
       background: rgba(255,243,249,.94);
-      box-shadow: inset 0 1px rgba(255,255,255,.65), 0 -5px 22px rgba(78,20,48,.09);
+      box-shadow: inset 0 1px var(--line);
     }
     @supports (backdrop-filter: blur(1px)) {
       body.pc-edition .list-controls {
@@ -2001,10 +2001,10 @@
       position: relative;
       isolation: isolate;
       min-width: 0;
-      min-height: 100%;
+      min-height: 36px;
       padding-block: 0;
       line-height: 1.2;
-      border-radius: 5px;
+      border-radius: 9px;
       padding-inline: clamp(5px, 2vw, 18px);
       font-size: 13px;
       white-space: nowrap;
@@ -2015,7 +2015,7 @@
     body.pc-edition .list-controls .ghost-button::before {
       content: "";
       position: absolute;
-      inset: 4px 0;
+      inset: 1px 0;
       border-radius: inherit;
       z-index: -1;
       transition: background-color .16s ease;
@@ -7893,8 +7893,6 @@
 
     function setupSummaryDisclosure() {
       if (EDITION !== 'pc') { elements.summaryDisclosure.open = false; return; }
-      // Keep the fixed glass bar outside the result panel's backdrop filter.
-      elements.resultsSection.after(elements.listControls);
       $('chartToggle').addEventListener('click', () => {
         elements.summaryDisclosure.open = !elements.summaryDisclosure.open;
       });
