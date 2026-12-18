@@ -1973,13 +1973,12 @@
     }
 
     body.pc-edition { --list-space: 0px; }
-    body.pc-edition.has-searched:has(.list-controls:not([hidden])) {
-      --list-space: clamp(48px, 7dvh, 60px);
-    }
-    body.pc-edition.has-searched main { padding-bottom: calc(8px + var(--list-space)); }
     html:has(body.pc-edition.has-searched .list-controls:not([hidden])) {
-      scroll-padding-bottom: calc(8px + clamp(48px, 7dvh, 60px));
+      --list-height: clamp(36px, 4.5dvh, 40px);
+      scroll-padding-bottom: calc(8px + var(--list-height));
     }
+    body.pc-edition.has-searched { --list-space: var(--list-height, 0px); }
+    body.pc-edition.has-searched main { padding-bottom: calc(8px + var(--list-space)); }
     body.pc-edition:not(.has-searched) .list-controls { display: none; }
     body.pc-edition .list-controls {
       position: fixed;
@@ -2001,6 +2000,8 @@
     }
     body.pc-edition .list-controls .ghost-button {
       min-width: 0;
+      min-height: 30px;
+      border-radius: 8px;
       padding-inline: clamp(5px, 2vw, 18px);
       font-size: clamp(12px, 3vw, 14px);
       white-space: nowrap;
