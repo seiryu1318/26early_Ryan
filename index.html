@@ -1974,7 +1974,7 @@
 
     body.pc-edition { --list-space: 0px; }
     html:has(body.pc-edition.has-searched .list-controls:not([hidden])) {
-      --list-height: clamp(32px, 4dvh, 36px);
+      --list-height: 26px;
       scroll-padding-bottom: calc(8px + var(--list-height));
     }
     body.pc-edition.has-searched { --list-space: var(--list-height, 0px); }
@@ -2000,8 +2000,9 @@
     }
     body.pc-edition .list-controls .ghost-button {
       min-width: 0;
-      min-height: 30px;
-      border-radius: 8px;
+      min-height: 100%;
+      line-height: 1.2;
+      border-radius: 5px;
       padding-inline: clamp(5px, 2vw, 18px);
       font-size: clamp(12px, 3vw, 14px);
       white-space: nowrap;
