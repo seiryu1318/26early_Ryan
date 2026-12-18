@@ -1974,7 +1974,7 @@
 
     body.pc-edition { --list-space: 0px; }
     html:has(body.pc-edition.has-searched .list-controls:not([hidden])) {
-      --list-height: 24px;
+      --list-height: 26px;
       scroll-padding-bottom: calc(8px + var(--list-height));
     }
     body.pc-edition.has-searched { --list-space: var(--list-height, 0px); }
@@ -2015,7 +2015,7 @@
     body.pc-edition .list-controls .ghost-button::before {
       content: "";
       position: absolute;
-      inset: 3px 0;
+      inset: 4px 0;
       border-radius: inherit;
       z-index: -1;
       transition: background-color .16s ease;
