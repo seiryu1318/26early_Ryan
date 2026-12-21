@@ -1145,11 +1145,11 @@
     }
     .empty-state svg { display: block; width: 40px; height: 40px; margin: 0 auto 11px; color: #d784aa; }
 
-    .table-wrap { width: 100%; overflow: visible; }
+    .table-wrap { width: 100%; }
     .result-table { width: 100%; min-width: 1440px; table-layout: fixed; border-collapse: collapse; border-spacing: 0; }
     .result-table th {
       position: sticky;
-      top: calc(var(--topbar-height) + var(--sticky-search-gap) + var(--sticky-search-height) + 10px + var(--sticky-results-bar-height));
+      top: 0;
       z-index: 30;
       padding: 0;
       border-bottom: 0;
@@ -2025,16 +2025,13 @@
       body.pc-edition .list-controls .button-icon { display: none; }
     }
     body.pc-edition .toast-region { bottom: calc(12px + var(--list-space)); }
-    /* The result table is 1,508px wide. Start its own scroll viewport before
-       the columns overflow the page, so zooming out is never required. */
-    @media (max-width: 1540px) {
-      body.pc-edition .table-wrap {
-        max-height: max(160px, calc(100dvh - var(--topbar-height) - var(--sticky-search-gap) - var(--sticky-search-height) - var(--list-space) - var(--sticky-results-bar-height) - 26px));
-        overflow: auto;
-        overscroll-behavior: contain;
-        scrollbar-gutter: stable;
-      }
-      body.pc-edition .result-table th { top: 0; }
+    /* Keep rows clipped below the table header even when all columns fit. */
+    body.pc-edition .table-wrap {
+      max-height: max(160px, calc(100dvh - var(--topbar-height) - var(--sticky-search-gap) - var(--sticky-search-height) - var(--list-space) - var(--sticky-results-bar-height) - 26px));
+      overflow: auto;
+      overscroll-behavior: contain;
+      scrollbar-gutter: stable;
+      scroll-padding-top: 48px;
     }
 
     /* A multi-row search panel can consume nearly the whole window when a PC
@@ -2056,15 +2053,9 @@
       body.pc-edition.has-searched.pc-short-viewport .results-bar { position: relative; top: auto; }
       body.pc-edition.pc-short-viewport .table-wrap { scroll-margin-top: var(--topbar-height); }
     }
-    body.pc-edition.has-searched.pc-short-viewport .result-table th {
-      top: calc(var(--topbar-height) + var(--sticky-search-gap) + var(--sticky-results-bar-height));
-    }
-    @media (max-width: 1540px) {
-      body.pc-edition.pc-short-viewport .table-wrap {
-        max-height: max(115px, calc(100dvh - var(--topbar-height) - var(--sticky-search-gap) - var(--list-space) - var(--sticky-results-bar-height) - 12px));
-        overscroll-behavior: auto;
-      }
-      body.pc-edition.has-searched.pc-short-viewport .result-table th { top: 0; }
+    body.pc-edition.pc-short-viewport .table-wrap {
+      max-height: max(115px, calc(100dvh - var(--topbar-height) - var(--sticky-search-gap) - var(--list-space) - var(--sticky-results-bar-height) - 12px));
+      overscroll-behavior: auto;
     }
 
     body:not(.has-searched) main {
