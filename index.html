@@ -5068,7 +5068,10 @@
 
       const canMore = shownCount < sorted.length;
       const canCollapse = shownCount > INITIAL_PAGE_SIZE;
-      elements.listControls.hidden = !hasRecords || (!canMore && !canCollapse);
+      elements.listControls.hidden = EDITION === 'pc'
+        ? elements.resultsSection.hidden
+        : !hasRecords || (!canMore && !canCollapse);
+      elements.scrollTopButton.hidden = !hasRecords;
       elements.moreButton.hidden = !canMore;
       elements.expandAllButton.hidden = !canMore;
       elements.collapseButton.hidden = !canCollapse;
